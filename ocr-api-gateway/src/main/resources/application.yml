@@ -1,0 +1,34 @@
+spring:
+  application:
+    name: ocr-api-gateway
+
+  cloud:
+    netflix:
+      eureka:
+        discovery:
+          enabled: true
+
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: ocr-integration-service
+              uri: lb://OCR-INTEGRATION-SERVICE
+              predicates:
+                - Path=/ocr/**
+          discovery:
+            locator:
+              enabled: true
+              lower-case-service-id: true
+
+server:
+  port: 8000
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+
+logging:
+  level:
+    org.springframework.cloud.gateway: TRACE

@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: ocr-integration-service
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/ocr_db
+    username: postgres
+    password: Venkat@08
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+server:
+  port: 8081
+
+tesseract:
+  datapath: "C:/Program Files/Tesseract-OCR/tessdata"
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+    register-with-eureka: true
+    fetch-registry: true
+  instance:
+    prefer-ip-address: true
