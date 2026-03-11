@@ -23,6 +23,7 @@ public class AadhaarController {
         return "OCR Service Working";
     }
 
+
     @PostMapping("/extract")
     public AadhaarOcrEntity extractAndSave(@RequestParam("file") MultipartFile file) {
 

@@ -1,6 +1,46 @@
+#spring:
+#  application:
+#    name: ocr-api-gateway
+#
+#  cloud:
+#    netflix:
+#      eureka:
+#        discovery:
+#          enabled: true
+#
+#    gateway:
+#      server:
+#        webflux:
+#          routes:
+#            - id: ocr-integration-service
+#              uri: lb://OCR-INTEGRATION-SERVICE
+#              predicates:
+#                - Path=/ocr/**
+#          discovery:
+#            locator:
+#              enabled: true
+#              lower-case-service-id: true
+#
+#server:
+#  port: 8000
+#
+#eureka:
+#  client:
+#    service-url:
+#      defaultZone: http://localhost:8761/eureka/
+#
+#logging:
+#  level:
+#    org.springframework.cloud.gateway: TRACE
+
 spring:
   application:
     name: ocr-api-gateway
+
+  data:
+    redis:
+      host: localhost
+      port: 6379
 
   cloud:
     netflix:
@@ -16,6 +56,13 @@ spring:
               uri: lb://OCR-INTEGRATION-SERVICE
               predicates:
                 - Path=/ocr/**
+              filters:
+                - name: RequestRateLimiter
+                  args:
+                    redis-rate-limiter.replenishRate: 5
+                    redis-rate-limiter.burstCapacity: 10
+                    key-resolver: "#{@ipKeyResolver}"
+
           discovery:
             locator:
               enabled: true
@@ -32,3 +79,42 @@ eureka:
 logging:
   level:
     org.springframework.cloud.gateway: TRACE
+
+#spring:
+#  application:
+#    name: ocr-api-gateway
+#
+#  redis:
+#    host: localhost
+#    port: 6379
+#
+#  cloud:
+#    gateway:
+#      routes:
+#        - id: ocr-integration-service
+#          uri: lb://OCR-INTEGRATION-SERVICE
+#          predicates:
+#            - Path=/ocr/**
+#          filters:
+#            - StripPrefix=1
+#            - name: RequestRateLimiter
+#              args:
+#                redis-rate-limiter.replenishRate: 5
+#                redis-rate-limiter.burstCapacity: 10
+#                key-resolver: "#{@ipKeyResolver}"
+#
+#      discovery:
+#        locator:
+#          enabled: true
+#
+#server:
+#  port: 8000
+#
+#eureka:
+#  client:
+#    service-url:
+#      defaultZone: http://localhost:8761/eureka/
+#
+#logging:
+#  level:
+#    org.springframework.cloud.gateway: TRACE
